@@ -1,126 +1,179 @@
 # JalFlow – Water Distribution Management System
 
-#### Video Demo: https://youtu.be/1N7fBNIiXcE
+**Smart Water. Better Operations.**
 
-#### Description:
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20JalFlow-2ea44f?style=for-the-badge)](https://jalflow-demo.onrender.com)
 
-JalFlow is a web-based Water Distribution Management System developed using Python, Flask, and SQLite. The project aims to improve the organization and monitoring of water distribution activities by providing a centralized platform for residents, managers, operators, and maintenance employees.
+## Live Demo
 
-Water distribution involves several activities, including managing distribution zones, monitoring valves, planning supply schedules, handling resident complaints, and maintaining infrastructure. Managing these activities separately can make it difficult to track their progress. JalFlow brings these operations together in one application and provides different functionality according to each user's role.
+**Application:** https://jalflow-demo.onrender.com
+
+JalFlow is publicly accessible. You can explore its features using the demonstration accounts below.
+
+### Demo Credentials
+
+All four accounts use the same password.
+
+| Role | Email |
+|---|---|
+| Manager | manager@jalflow.demo |
+| Operator | operator@jalflow.demo |
+| Maintenance Employee | maintenance@jalflow.demo |
+| Resident | resident@jalflow.demo |
+
+**Shared Password:** `JalFlowDemo2026!`
+
+> **Important:** These are shared demonstration accounts. Please do not enter personal, confidential, or sensitive information.
+
+**Hosting note:** The application uses Render's free web service, which may sleep after inactivity. The first request after inactivity can take approximately 50 seconds or longer.
+
+## Video Demonstration
+
+[Watch the JalFlow Project Demo](https://youtu.be/1N7fBNIiXcE)
+
+## About the Project
+
+JalFlow is a web-based Water Distribution Management System developed using Python and Flask. It provides a centralized platform for managing water distribution operations, monitoring infrastructure, handling resident complaints, coordinating maintenance activities, and tracking operational progress.
+
+The project was initially developed as part of CS50x and subsequently adapted for public deployment using PostgreSQL.
+
+It provides role-based functionality for four types of users:
+
+- Manager
+- Operator
+- Maintenance Employee
+- Resident
 
 ## Features
 
-### 1. Resident
+### Resident
+- Register and log in.
+- Browse available water distribution zones.
+- Submit complaints about water supply problems.
+- Associate complaints with specific valves.
+- View submitted complaints.
+- Track complaint progress.
 
-Residents can register and log in to the application. They can browse available water distribution zones, submit complaints about water supply problems, and optionally associate a complaint with a particular valve. Residents can also view their submitted complaints and follow the progress of complaint verification, assignment, and maintenance.
+### Manager
+- Create, edit, and manage distribution zones.
+- Create and manage valves.
+- Review and verify resident complaints.
+- Assign complaints to employees.
+- Create and manage water supply schedules.
+- Manage employee accounts and account status.
+- View application activity logs.
 
-### 2. Manager
+### Operator
+- View assigned water supply schedules.
+- Access schedule details.
+- Start and complete scheduled operations according to scheduling restrictions.
+- Record actual start and completion times.
+- Report unsuccessful supply operations.
+- View operation logs.
 
-The Manager has access to the main administrative functions. Managers can create, edit, and manage distribution zones and valves. They can review resident complaints, verify complaints, assign them to employees, and close them after resolution.
+### Maintenance Employee
+- View assigned maintenance tasks.
+- Start inspection activities.
+- Record inspection information.
+- Update maintenance progress.
+- Add repair notes.
+- Track task completion.
 
-Managers can also create and manage water supply schedules, monitor cancelled schedules, and manage employee accounts. Employee management includes creating accounts and activating or deactivating employees. The Manager can also view activity logs to monitor important actions performed within the application.
+## Technology Stack
 
-### 3. Operator
+| Technology | Purpose |
+|---|---|
+| Python | Backend application logic |
+| Flask | Web application framework |
+| PostgreSQL | Production database |
+| SQLite | Original academic project database |
+| Psycopg | PostgreSQL connectivity |
+| HTML5 | Web page structure |
+| CSS3 | Styling and layout |
+| Bootstrap 5 | Responsive interface components |
+| Werkzeug | Password hashing and verification |
+| Flask-WTF | CSRF protection |
+| Gunicorn | Production WSGI server |
+| Render | Application hosting |
+| Neon | Managed PostgreSQL hosting |
+| Git and GitHub | Version control |
 
-Operators can view their assigned water supply schedules and update the progress of those schedules. The application records actual start and completion times. If a scheduled water supply operation cannot be completed successfully, operators can report the failure. Operators can also view operation logs.
+## Application Architecture
 
-### 4. Maintenance Employee
+- **Frontend:** HTML templates, CSS, and Bootstrap.
+- **Backend:** Python and Flask.
+- **Database:** PostgreSQL for the deployed application.
+- **Authentication:** Session-based authentication with hashed passwords.
+- **Authorization:** Role-based access control.
+- **Deployment:** Gunicorn running on Render.
+- **Database hosting:** Neon PostgreSQL.
 
-Maintenance employees can view their assigned maintenance tasks and update task progress. They can record inspection information and repair notes so that the progress of maintenance work can be tracked.
-
-## Technologies Used
-
-- Python – Application logic and backend development.
-- Flask – Web application framework and routing.
-- SQLite – Relational database for storing application information.
-- HTML5 – Structure of web pages.
-- CSS3 – Styling and layout.
-- Bootstrap 5 – Responsive user interface components.
-- Werkzeug – Password hashing and password verification.
-
-## Project Files
-
-- `app.py` contains the main Flask application. It defines application routes, database connections, session handling, authentication, role-based access, complaint management, schedules, employee management, maintenance tasks, and activity logging.
-
-- `schema.sql` defines the SQLite database structure. It creates tables for users, zones, valves, schedules, operation logs, incidents, maintenance tasks, activity logs, and resident profiles.
-
-- `database/init_db.py` initializes the database by reading and executing the SQL statements in `schema.sql`.
-
-- `database/create_manager.py` creates the initial Manager account. It requests account details, validates the password, hashes it, and stores the account in the database.
-
-- `database/migrate_resident_status.py` updates the resident profile table when upgrading an older database. It is not required for a fresh installation.
-
-- `database/migrate_unique_maintenance_tasks.py` checks for duplicate maintenance tasks and creates a unique index to prevent multiple maintenance tasks from being assigned to the same complaint.
-
-- `database/migrate_account_status_validation.py` adds SQLite triggers to validate account status values when user accounts are inserted or updated.
-
-The migration scripts are intended for upgrading older database versions. They are not required when creating a fresh database using the current `schema.sql` file.
-
-- `requirements.txt` lists the Python dependencies required to run the application.
-
-- `static/css/style.css` contains the application's custom CSS styles.
-
-- `templates/` contains the HTML templates rendered by Flask:
-  - `index.html` provides the application landing page.
-  - `login.html` and `register.html` provide authentication pages.
-  - `dashboard.html` displays the dashboard.
-  - `zones.html` and `zone_edit.html` support distribution zone management.
-  - `valves.html` and `valve_edit.html` support valve management.
-  - `complaint.html` provides the complaint submission page.
-  - `my_complaints.html` displays resident complaints.
-  - `manager_complaints.html` supports complaint review and management.
-  - `manager_employees.html` supports employee account management.
-  - `schedules.html` supports schedule management.
-  - `cancelled_schedules.html` displays cancelled schedules.
-  - `operator_schedules.html` displays operator schedules.
-  - `operator_operation_logs.html` displays operator operation records.
-  - `maintenance_tasks.html` displays and manages maintenance tasks.
-  - `activity_logs.html` displays administrative activity records.
+The production application connects to PostgreSQL through the `DATABASE_URL` environment variable.
 
 ## Database Design
 
-JalFlow uses SQLite to store information in related tables. The database separates information about users, distribution zones, valves, schedules, complaints, maintenance tasks, and operational activities.
+The PostgreSQL database contains nine main tables:
 
-Foreign key relationships help maintain consistency between related records. Database queries use parameterized statements where applicable. This helps protect the application against SQL injection.
+1. `users` – User accounts, roles, and account status.
+2. `zones` – Water distribution zones.
+3. `valves` – Valve information and status.
+4. `schedules` – Planned water supply schedules.
+5. `operation_logs` – Records of water distribution operations.
+6. `incidents` – Resident complaints and reported incidents.
+7. `maintenance_tasks` – Maintenance assignments and progress.
+8. `activity_logs` – Important application activities.
+9. `resident_profiles` – Resident-specific information.
 
-## Security and Design Decisions
+Foreign key relationships maintain consistency between related records. Parameterized database queries help protect against SQL injection.
 
-The application uses role-based access control so that users can access functionality appropriate to their roles. Passwords are stored as hashes rather than plain text. Flask sessions are used to maintain authenticated user information, and the application supports a configurable secret key through the `SECRET_KEY` environment variable.
+## Security
 
-SQLite was selected because it is lightweight and suitable for this academic project. Flask was selected because it provides a straightforward way to organize backend routes and connect them with HTML templates.
+JalFlow incorporates several application security measures:
 
-The application separates database initialization, database schema, backend logic, styling, and HTML templates to make the project easier to understand and maintain.
+- Password hashing using Werkzeug.
+- Role-based access control.
+- Session-based authentication.
+- Environment-based secret key configuration.
+- Secure session cookie settings in production.
+- CSRF protection for form submissions.
+- Parameterized database queries.
+- Database constraints and foreign key relationships.
 
-## Installation and Execution
+## Project Structure
 
-1. Install Python 3.9 or later.
-2. Install the required dependencies:
-
-   `python -m pip install -r requirements.txt`
-
-3. Configure a Flask secret key using the `SECRET_KEY` environment variable.
-4. Initialize the database:
-
-   `python database/init_db.py`
-
-5. Create the initial Manager account:
-
-   `python database/create_manager.py`
-
-6. Start the application:
-
-   `python -m flask --app app run`
-
-7. Open `http://127.0.0.1:5000` in a web browser.
-
-## Project Status
-
-JalFlow is an academic software project developed as part of CS50x. The main application features for residents, managers, operators, and maintenance employees have been implemented.
-
-The application has undergone extensive route-level and integration testing using temporary databases. Testing covers authentication, role-based access, input validation, complaint handling, zone and valve management, schedule operations, maintenance workflows, account status, and activity logging. These tests were performed without modifying the existing application database.
-
-Further improvements and deployment are possible future extensions of the project.
-
-## Acknowledgements
-
-ChatGPT (OpenAI) was used as a programming assistance tool during development for explanations, debugging support, and suggestions related to Flask, SQLite, application functionality, and code organization. The suggestions were reviewed and adapted during development.
+```text
+JalFlow/
+├── app.py
+├── README.md
+├── requirements.txt
+├── render.yaml
+├── schema.sql
+├── schema_postgresql.sql
+├── database/
+│   ├── create_manager.py
+│   ├── init_db.py
+│   ├── init_postgresql.py
+│   ├── seed_demo_data.py
+│   └── migration scripts
+├── static/
+│   └── css/
+│       └── style.css
+└── templates/
+    ├── activity_logs.html
+    ├── cancelled_schedules.html
+    ├── complaint.html
+    ├── dashboard.html
+    ├── index.html
+    ├── login.html
+    ├── maintenance_tasks.html
+    ├── manager_complaints.html
+    ├── manager_employees.html
+    ├── my_complaints.html
+    ├── operator_operation_logs.html
+    ├── operator_schedules.html
+    ├── register.html
+    ├── schedules.html
+    ├── valve_edit.html
+    ├── valves.html
+    ├── zone_edit.html
+    └── zones.html

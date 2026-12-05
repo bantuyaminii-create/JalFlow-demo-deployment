@@ -139,37 +139,38 @@ JalFlow incorporates several application security measures:
 
 ```text
 JalFlow/
-â”œâ”€â”€ app.py
-â”œâ”€â”€ README.md
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ render.yaml
-â”œâ”€â”€ schema.sql
-â”œâ”€â”€ schema_postgresql.sql
-â”œâ”€â”€ database/
-â”‚   â”œâ”€â”€ create_manager.py
-â”‚   â”œâ”€â”€ init_db.py
-â”‚   â”œâ”€â”€ init_postgresql.py
-â”‚   â”œâ”€â”€ seed_demo_data.py
-â”‚   â””â”€â”€ migration scripts
-â”œâ”€â”€ static/
-â”‚   â””â”€â”€ css/
-â”‚       â””â”€â”€ style.css
-â””â”€â”€ templates/
-    â”œâ”€â”€ activity_logs.html
-    â”œâ”€â”€ cancelled_schedules.html
-    â”œâ”€â”€ complaint.html
-    â”œâ”€â”€ dashboard.html
-    â”œâ”€â”€ index.html
-    â”œâ”€â”€ login.html
-    â”œâ”€â”€ maintenance_tasks.html
-    â”œâ”€â”€ manager_complaints.html
-    â”œâ”€â”€ manager_employees.html
-    â”œâ”€â”€ my_complaints.html
-    â”œâ”€â”€ operator_operation_logs.html
-    â”œâ”€â”€ operator_schedules.html
-    â”œâ”€â”€ register.html
-    â”œâ”€â”€ schedules.html
-    â”œâ”€â”€ valve_edit.html
-    â”œâ”€â”€ valves.html
-    â”œâ”€â”€ zone_edit.html
-    â””â”€â”€ zones.html
+|-- app.py
+|-- README.md
+|-- requirements.txt
+|-- render.yaml
+|-- schema.sql
+|-- schema_postgresql.sql
+|-- database/
+|   |-- create_manager.py
+|   |-- init_db.py
+|   |-- init_postgresql.py
+|   |-- seed_demo_data.py
+|   +-- migration scripts
+|-- static/
+|   +-- css/
+|       +-- style.css
++-- templates/
+    |-- activity_logs.html
+    |-- cancelled_schedules.html
+    |-- complaint.html
+    |-- dashboard.html
+    |-- index.html
+    |-- login.html
+    |-- maintenance_tasks.html
+    |-- manager_complaints.html
+    |-- manager_employees.html
+    |-- my_complaints.html
+    |-- operator_operation_logs.html
+    |-- operator_schedules.html
+    |-- register.html
+    |-- schedules.html
+    |-- valve_edit.html
+    |-- valves.html
+    |-- zone_edit.html
+    +-- zones.html
+```

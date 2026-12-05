@@ -1,4 +1,4 @@
-# JalFlow – Water Distribution Management System
+# JalFlow â€“ Water Distribution Management System
 
 **Smart Water. Better Operations.**
 
@@ -26,10 +26,6 @@ All four accounts use the same password.
 > **Important:** These are shared demonstration accounts. Please do not enter personal, confidential, or sensitive information.
 
 **Hosting note:** The application uses Render's free web service, which may sleep after inactivity. The first request after inactivity can take approximately 50 seconds or longer.
-
-## Video Demonstration
-
-[Watch the JalFlow Project Demo](https://youtu.be/1N7fBNIiXcE)
 
 ## About the Project
 
@@ -114,15 +110,15 @@ The production application connects to PostgreSQL through the `DATABASE_URL` env
 
 The PostgreSQL database contains nine main tables:
 
-1. `users` – User accounts, roles, and account status.
-2. `zones` – Water distribution zones.
-3. `valves` – Valve information and status.
-4. `schedules` – Planned water supply schedules.
-5. `operation_logs` – Records of water distribution operations.
-6. `incidents` – Resident complaints and reported incidents.
-7. `maintenance_tasks` – Maintenance assignments and progress.
-8. `activity_logs` – Important application activities.
-9. `resident_profiles` – Resident-specific information.
+1. `users` â€“ User accounts, roles, and account status.
+2. `zones` â€“ Water distribution zones.
+3. `valves` â€“ Valve information and status.
+4. `schedules` â€“ Planned water supply schedules.
+5. `operation_logs` â€“ Records of water distribution operations.
+6. `incidents` â€“ Resident complaints and reported incidents.
+7. `maintenance_tasks` â€“ Maintenance assignments and progress.
+8. `activity_logs` â€“ Important application activities.
+9. `resident_profiles` â€“ Resident-specific information.
 
 Foreign key relationships maintain consistency between related records. Parameterized database queries help protect against SQL injection.
 
@@ -143,37 +139,37 @@ JalFlow incorporates several application security measures:
 
 ```text
 JalFlow/
-├── app.py
-├── README.md
-├── requirements.txt
-├── render.yaml
-├── schema.sql
-├── schema_postgresql.sql
-├── database/
-│   ├── create_manager.py
-│   ├── init_db.py
-│   ├── init_postgresql.py
-│   ├── seed_demo_data.py
-│   └── migration scripts
-├── static/
-│   └── css/
-│       └── style.css
-└── templates/
-    ├── activity_logs.html
-    ├── cancelled_schedules.html
-    ├── complaint.html
-    ├── dashboard.html
-    ├── index.html
-    ├── login.html
-    ├── maintenance_tasks.html
-    ├── manager_complaints.html
-    ├── manager_employees.html
-    ├── my_complaints.html
-    ├── operator_operation_logs.html
-    ├── operator_schedules.html
-    ├── register.html
-    ├── schedules.html
-    ├── valve_edit.html
-    ├── valves.html
-    ├── zone_edit.html
-    └── zones.html
+â”œâ”€â”€ app.py
+â”œâ”€â”€ README.md
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ render.yaml
+â”œâ”€â”€ schema.sql
+â”œâ”€â”€ schema_postgresql.sql
+â”œâ”€â”€ database/
+â”‚   â”œâ”€â”€ create_manager.py
+â”‚   â”œâ”€â”€ init_db.py
+â”‚   â”œâ”€â”€ init_postgresql.py
+â”‚   â”œâ”€â”€ seed_demo_data.py
+â”‚   â””â”€â”€ migration scripts
+â”œâ”€â”€ static/
+â”‚   â””â”€â”€ css/
+â”‚       â””â”€â”€ style.css
+â””â”€â”€ templates/
+    â”œâ”€â”€ activity_logs.html
+    â”œâ”€â”€ cancelled_schedules.html
+    â”œâ”€â”€ complaint.html
+    â”œâ”€â”€ dashboard.html
+    â”œâ”€â”€ index.html
+    â”œâ”€â”€ login.html
+    â”œâ”€â”€ maintenance_tasks.html
+    â”œâ”€â”€ manager_complaints.html
+    â”œâ”€â”€ manager_employees.html
+    â”œâ”€â”€ my_complaints.html
+    â”œâ”€â”€ operator_operation_logs.html
+    â”œâ”€â”€ operator_schedules.html
+    â”œâ”€â”€ register.html
+    â”œâ”€â”€ schedules.html
+    â”œâ”€â”€ valve_edit.html
+    â”œâ”€â”€ valves.html
+    â”œâ”€â”€ zone_edit.html
+    â””â”€â”€ zones.html
